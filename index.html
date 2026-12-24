@@ -221,7 +221,7 @@ function resolve(q){const s=norm(q);if(s.length<2)return[];const noSpace=s.repla
 
 
 // Paste the same Apps Script web app URL used on the Geography site
-const SCRIPT_URL="";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzQjUNLnX5NZHg0wDmPGpv33k1LxHf6TTB_wgO7mBX0N1l9FoT1_mijdf4iHPei5XEVHw/exec";
 const GEO="https://geography.schooltocampus.com/";
 const $=id=>document.getElementById(id);let picked=null,subject="Geography";
 function showMatches(){const q=$("uniInput").value,r=resolve(q),ul=$("matches");ul.innerHTML="";const exact=r.filter(x=>x.sc===100);
