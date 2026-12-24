@@ -88,7 +88,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
       <div id="stepFind">
         <label for="uniInput">University, college or school</label>
         <input type="text" id="uniInput" autocomplete="off" placeholder="Try JNU, BHU, Oxford, PU">
-        <p class="hint" id="findHint" style="margin-top:6px">Type a short name or the full name. Everyone from one campus lands in the same chapter.</p>
+        <p class="hint" id="findHint" style="margin-top:6px">Type a short name or the full name. Everyone from one campus is grouped together.</p>
         <ul class="matches" id="matches"></ul>
       </div>
       <div id="stepGo" hidden style="display:grid;gap:14px">
@@ -136,7 +136,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
   <div class="sec-head"><p class="eyebrow">Subjects</p><h2>Geography is open. You choose what opens next.</h2></div>
   <div class="subj">
     <div class="open"><span class="tagopen">OPEN NOW</span><h3>Geography</h3><p>For geographers and allied fields: GIS, remote sensing, environment, planning, population and disaster studies.</p>
-      <ul><li>Campus chapters and a live Podium of departments</li><li>Conferences, careers, exams and fellowships board</li><li>National Inter-Department Geography Championship 2027, with cash prizes</li></ul>
+      <ul><li>A live Podium of departments</li><li>Conferences, careers, exams and fellowships board</li><li>National Inter-Department Geography Championship 2027, with cash prizes</li></ul>
       <a class="btn" href="https://geography.schooltocampus.com/" style="justify-self:start">Enter Geography</a></div>
     <div class="votes"><h3>Vote for the next subject</h3><div id="voteList" style="display:grid;gap:8px"></div><p class="hint" id="voteHint">One vote each. The subject that reaches 500 first opens next.</p></div>
   </div>
@@ -152,7 +152,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 <section id="inside"><div class="wrap">
   <div class="sec-head"><p class="eyebrow">What you get</p><h2>Four reasons to come back every week</h2></div>
   <div class="tiles">
-    <div><span class="k">Belong</span><h3>Campus chapters</h3><p>Your school or department has its own chapter, with a student lead, a faculty mentor and a place on the leaderboard.</p></div>
+    <div><span class="k">Belong</span><h3>Your department</h3><p>Your school or department gets its own place, with a faculty mentor and a spot on the leaderboard.</p></div>
     <div><span class="k">Find</span><h3>Opportunity board</h3><p>Conferences, jobs, exams and fellowships, in India and abroad, refreshed every Wednesday and emailed to members.</p></div>
     <div><span class="k">Compete</span><h3>Championships</h3><p>Inter-department contests built on field work and speaking, so the effort is your own.</p></div>
     <div><span class="k">Be seen</span><h3>The Podium</h3><p>A public wall of students and faculty by department, plus a monthly live talk.</p></div>
@@ -235,7 +235,7 @@ const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzQjUNLnX5NZHg0wDmPGpv
 const GEO="https://geography.schooltocampus.com/";
 const $=id=>document.getElementById(id);let picked=null,subject="Geography";
 function showMatches(){const q=$("uniInput").value,r=resolve(q),ul=$("matches");ul.innerHTML="";const exact=r.filter(x=>x.sc===100);
-  $("findHint").textContent=!q.trim()?"Type a short name or the full name. Everyone from one campus lands in the same chapter.":exact.length>1?`${exact.length} campuses use "${q.trim().toUpperCase()}". Which one is yours?`:exact.length===1?"Found your campus.":r.length?"Did you mean one of these?":"We do not have this campus yet.";
+  $("findHint").textContent=!q.trim()?"Type a short name or the full name. Everyone from one campus is grouped together.":exact.length>1?`${exact.length} campuses use "${q.trim().toUpperCase()}". Which one is yours?`:exact.length===1?"Found your campus.":r.length?"Did you mean one of these?":"We do not have this campus yet.";
   r.forEach(({u})=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML="<b></b>, <i></i>";b.querySelector("b").textContent=u.n;b.querySelector("i").textContent=u.c;b.onclick=()=>pick(u);li.append(b);ul.append(li)});
   if(norm(q).length>=4&&!exact.length){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="new";b.innerHTML="Add <b></b> as a new campus";b.querySelector("b").textContent=q.trim();b.onclick=()=>pick({n:q.trim(),c:"new campus",isNew:true});li.append(b);ul.append(li)}}
 function pick(u){picked=u;$("stepFind").hidden=true;$("stepGo").hidden=false;$("pickedName").textContent=u.n;$("pickedMeta").textContent=u.isNew?"New campus. You will be its founding member.":u.c;setSubject("Geography")}
@@ -248,7 +248,7 @@ $("join").addEventListener("submit",e=>e.preventDefault());
 const NEXT=[["Environmental Science",0],["Geology and Earth Sciences",0],["Economics",0],["History",0],["Political Science",0],["Sociology",0]];let voted=null;try{voted=localStorage.getItem("stcVote")}catch(e){}
 const so=$("subOpts");["Geography",...NEXT.map(x=>x[0])].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>setSubject(n);so.append(b)});
 function setSubject(n){subject=n;[...so.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===n));const open=n==="Geography",g=$("goBtn");
-  $("subHint").textContent=open?`Geography is open. You will join the ${picked?picked.n:"campus"} chapter there.`:`${n} is not open yet. Vote for it and start in Geography's allied community meanwhile.`;
+  $("subHint").textContent=open?`Geography is open. You will join ${picked?picked.n:"your campus"} there.`:`${n} is not open yet. Vote for it and start in Geography's allied community meanwhile.`;
   g.textContent=open?"Continue to Geography":`Vote for ${n}`;g.href=open?GEO+"?campus="+encodeURIComponent(picked?picked.n:"")+"#join":"#subjects";g.onclick=open?null:()=>castVote(n)}
 let saving=false,loaded=false;
 function voteHint(t){$("voteHint").textContent=t}
@@ -269,10 +269,10 @@ renderVotes();loadVotes();
 
 // ---------- The climb ----------
 const STAGES=[["School","Classes 9 to 12",[["See where a subject leads","Real students and teachers show what comes after class 12."],["Play the weekly puzzle","Map Monday is open to every school."],["Enter the school category","Championship entries from schools are judged separately."]]],
-["Undergraduate","BA and BSc",[["Join your campus chapter","Meet seniors and faculty from your own department."],["Compete for your department","Certificates and a public profile for your CV."],["Plan your master's","CUET PG preparation, linked from one place."]]],
-["Postgraduate","MA and MSc",[["Prepare for NET and JRF","Study circles inside each chapter, paired by paper."],["Find your first conference","A dated board of calls, in India and abroad."],["Build a portfolio","Field entries and theory talks, published under your name."]]],
-["Research","MPhil, PhD, post-doc",[["Track fellowships","Indian and international funding with windows marked."],["Use the abstract clinic","Peer review before each conference deadline."],["Mentor a chapter","Leadership that selection committees notice."]]],
-["Teaching","School and university faculty",[["Claim your department","Verified faculty lead their chapter on the Podium."],["Post events and openings","Reach students in every department at once."],["Join the jury","Judge entries and host a Podium talk."]]]];
+["Undergraduate","BA and BSc",[["Join with your department","Meet seniors and faculty from your own department."],["Compete for your department","Certificates and a public profile for your CV."],["Plan your master's","CUET PG preparation, linked from one place."]]],
+["Postgraduate","MA and MSc",[["Prepare for NET and JRF","Study circles inside each department, paired by paper."],["Find your first conference","A dated board of calls, in India and abroad."],["Build a portfolio","Field entries and theory talks, published under your name."]]],
+["Research","MPhil, PhD, post-doc",[["Track fellowships","Indian and international funding with windows marked."],["Use the abstract clinic","Peer review before each conference deadline."],["Mentor your department","Leadership that selection committees notice."]]],
+["Teaching","School and university faculty",[["Claim your department","Verified faculty lead their department on the Podium."],["Post events and openings","Reach students in every department at once."],["Join the jury","Judge entries and host a Podium talk."]]]];
 const PTS=[[100,178],[300,140],[500,104],[700,66],[900,34]];let cur=1;
 function drawClimb(){const line="M0,205 C40,200 70,186 "+PTS.map((p,i)=>`${p[0]},${p[1]}`+(i<4?` C${p[0]+70},${p[1]-4} ${PTS[i+1][0]-80},${PTS[i+1][1]+18}`:"")).join(" ")+" C950,26 980,22 1000,20";
   const upto="M0,205 C40,200 70,186 "+PTS.slice(0,cur+1).map((p,i)=>`${p[0]},${p[1]}`+(i<cur?` C${p[0]+70},${p[1]-4} ${PTS[i+1][0]-80},${PTS[i+1][1]+18}`:"")).join(" ");
