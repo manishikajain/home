@@ -22,10 +22,14 @@ h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}p{margin:0}a{color:var(--se
 :focus-visible{outline:3px solid var(--sun-fill);outline-offset:2px}
 section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bottom:32px}.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}.sec-head p{color:var(--muted)}
 .sample{font-size:.75rem;font-style:italic;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:.1em .7em;white-space:nowrap}
+.lang{font:600 .9rem var(--font);padding:.4em .9em;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;white-space:nowrap}
+.lang:hover{border-color:var(--sun-fill);color:var(--sun-fill)}
+#google_translate_element,.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt{display:none!important}body{top:0!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="google_translate_element"></div>
 
 <style>
 .nav{background:var(--navy);color:var(--on-navy);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff1a}
@@ -37,7 +41,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">School <i>to</i> Campus</a>
   <nav aria-label="Sections"><a href="#journey">Your stage</a><a href="#subjects">Subjects</a><a href="#inside">What you get</a><a href="#about">About</a></nav>
-  <a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
+  <button type="button" class="lang" id="langBtn" translate="no">हिंदी</button><a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
 </div></header>
 
 <style>
@@ -166,6 +170,14 @@ footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
 <footer><div class="wrap">School to Campus · www.schooltocampus.com · An Examrace initiative.<p style="margin:8px 0 0">Questions? Email <a href="mailto:admin@examrace.com">admin@examrace.com</a> or WhatsApp <a href="https://wa.me/919998008851">99980 08851</a>.</p></div></footer>
 
 <script>
+// ---------- Hindi / English (Google Translate) ----------
+(function(){const hi=/googtrans=\/en\/hi/.test(document.cookie),b=document.getElementById("langBtn");
+  if(b){b.textContent=hi?"English":"हिंदी";b.setAttribute("aria-label",hi?"Show this page in English":"इस पेज को हिंदी में देखें");
+    b.onclick=()=>{const v=hi?"/en/en":"/en/hi",d=location.hostname.split(".").slice(-2).join(".");
+      document.cookie="googtrans="+v+";path=/";document.cookie="googtrans="+v+";path=/;domain=."+d;location.reload()}}
+  if(hi){window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"hi,en",autoDisplay:false},"google_translate_element");
+    const s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";document.body.append(s)}})();
+
 // Links to other websites open in a new tab
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
 
