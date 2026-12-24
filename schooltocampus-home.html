@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School to Campus main homepage</title>
+<meta name="claude:search" content="The main homepage concept for School to Campus, a learning community that runs from school to research. Visitors pick their stage on an elevation-profile journey, type their campus into a smart box that recognises short names, choose a subject, and vote for the next subject to open. Geography is the first subject. Set in Lora on a forest-green environment palette with contour lines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* Plan: environment world shared with the geography site. Forest-green hero, leaf-tinted paper, river teal links, ochre accent. Signature: an elevation profile from school to campus that the visitor climbs by picking a stage. */
+:root{--paper:#f2f6f1;--card:#ffffff;--ink:#12281f;--muted:#556b60;--line:#d2dfd6;--sea:#0f6b5c;--sea-soft:#e0f0ea;--sun:#a86f06;--sun-fill:#f2b134;--good:#1c7a4c;--navy:#0d2b22;--navy-2:#165040;--on-navy:#ecf5f0;--on-navy-muted:#a9c7b9;--font:"Lora",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0a1712;--card:#11261e;--ink:#e8f2ec;--muted:#9db5a8;--line:#25453a;--sea:#6fd1b8;--sea-soft:#15362c;--sun:#f2b134;--good:#7ddc9c;--navy:#06110d;--navy-2:#0f2e24}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0a1712;--card:#11261e;--ink:#e8f2ec;--muted:#9db5a8;--line:#25453a;--sea:#6fd1b8;--sea-soft:#15362c;--sun:#f2b134;--good:#7ddc9c;--navy:#06110d;--navy-2:#0f2e24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}p{margin:0}a{color:var(--sea)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--sun)}
+.btn{font:600 1rem var(--font);border:0;border-radius:8px;padding:.7em 1.2em;cursor:pointer;text-decoration:none;display:inline-block;background:var(--sun-fill);color:#1b1300}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--sun-fill);outline-offset:2px}
+section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bottom:32px}.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}.sec-head p{color:var(--muted)}
+.sample{font-size:.75rem;font-style:italic;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:.1em .7em;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--navy);color:var(--on-navy);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff1a}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;font-size:1.2rem;color:var(--on-navy);text-decoration:none;margin-right:auto}.brand i{color:var(--sun-fill);font-style:italic;font-weight:500}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:var(--on-navy-muted);text-decoration:none;font-size:.95rem}.nav nav a:hover{color:var(--on-navy)}
+[hidden]{display:none!important}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">School <i>to</i> Campus</a>
+  <nav aria-label="Sections"><a href="#journey">Your stage</a><a href="#subjects">Subjects</a><a href="#inside">What you get</a><a href="#about">About</a></nav>
+  <a class="btn" href="#join" style="padding:.45em 1em;font-size:.95rem">Find your campus</a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:var(--on-navy);position:relative;overflow:hidden;padding:64px 0 56px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:600}.hero h1 em{color:var(--sun-fill);font-weight:500}
+.hero .eyebrow{color:var(--sun-fill)}.hero .lede{color:var(--on-navy-muted);font-size:1.12rem;max-width:34rem}
+.hero-copy{display:grid;gap:20px}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.join{background:var(--card);color:var(--ink);border-radius:14px;padding:24px;display:grid;gap:14px;box-shadow:0 18px 50px #0006;min-width:0}
+.join h2{font-size:1.35rem}.join label,.join .lab{font-size:.85rem;font-weight:600;display:block;margin-bottom:4px}
+.join input[type=text]{width:100%;font:1rem var(--font);padding:.65em .8em;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.hint{font-size:.85rem;color:var(--muted)}
+.matches{display:grid;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+.matches button{width:100%;text-align:left;font:1rem var(--font);background:var(--sea-soft);color:var(--ink);border:1.5px solid transparent;border-radius:8px;padding:.55em .8em;cursor:pointer}
+.matches button:hover{border-color:var(--sea)}.matches .new{background:transparent;border:1.5px dashed var(--line)}
+.picked{border-left:4px solid var(--sun-fill);background:var(--sea-soft);border-radius:0 8px 8px 0;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.picked button{font:.85rem var(--font);background:none;border:0;color:var(--sea);text-decoration:underline;cursor:pointer}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.opts button{font:.9rem var(--font);padding:.35em .9em;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--card)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<div class="hero" id="top">
+  <canvas id="contours" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">An Examrace initiative · led by Dr. Manishika Jain</p>
+      <h1>Grow and <em>rise</em>, together.</h1>
+      <p class="lede">A learning podium where everyone has the chance to grow and rise, together. One community for students and faculty, from the school classroom to the research lab, in India and around the world.</p>
+      <div class="cta"><a class="btn" href="#join">Find your campus</a><a class="btn ghost" href="#journey">Pick your stage</a></div>
+    </div>
+    <form class="join" id="join" novalidate>
+      <div><p class="eyebrow">Start here</p><h2>Where do you study or teach?</h2></div>
+      <div id="stepFind">
+        <label for="uniInput">University, college or school</label>
+        <input type="text" id="uniInput" autocomplete="off" placeholder="Try JNU, BHU, Oxford, PU">
+        <p class="hint" id="findHint" style="margin-top:6px">Type a short name or the full name. Everyone from one campus lands in the same chapter.</p>
+        <ul class="matches" id="matches"></ul>
+      </div>
+      <div id="stepGo" hidden style="display:grid;gap:14px">
+        <div class="picked"><div><b id="pickedName"></b><div class="hint" id="pickedMeta"></div></div><button type="button" id="changeUni">Change</button></div>
+        <div><span class="lab" id="subLab">Your subject</span><div class="opts" id="subOpts" role="group" aria-labelledby="subLab"></div></div>
+        <p class="hint" id="subHint"></p>
+        <a class="btn" id="goBtn" href="https://geography.schooltocampus.com" style="text-align:center">Continue to Geography</a>
+      </div>
+      <p class="hint">Working prototype. Nothing you type here is saved or sent.</p>
+    </form>
+  </div>
+</div>
+
+<style>
+.profile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 0;overflow:hidden}
+.profile svg{display:block;width:100%;height:auto}
+.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0 -20px;border-top:1px solid var(--line)}
+.stops button{font:600 .98rem var(--font);background:none;border:0;border-right:1px solid var(--line);padding:14px 6px;color:var(--muted);cursor:pointer;display:grid;gap:2px}.stops button:last-child{border-right:0}
+.stops button small{font-weight:400;font-size:.75rem}.stops button[aria-selected=true]{background:var(--navy);color:var(--on-navy)}.stops button[aria-selected=true] small{color:var(--sun-fill)}
+.stage-panel{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:22px;align-items:start;margin-top:22px}
+.stage-panel div{display:grid;gap:6px;border-left:3px solid var(--sun-fill);padding-left:14px}.stage-panel h3{font-size:1.1rem}.stage-panel p{color:var(--muted);font-size:.93rem}
+@media (max-width:820px){.stage-panel{grid-template-columns:1fr}.stops button{font-size:.8rem;padding:10px 2px}.stops small{display:none}}
+</style>
+<section id="journey"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">The climb</p><h2>Where are you on the way from school to campus?</h2><p>Pick your stage. The path shows what this community does for you there.</p></div>
+  <div class="profile">
+    <svg viewBox="0 0 1000 230" role="img" aria-label="An elevation profile rising from school to teaching" id="profileSvg"></svg>
+    <div class="stops" role="tablist" id="stops"></div>
+  </div>
+  <div class="stage-panel" id="stagePanel"></div>
+</div></section>
+
+<style>
+#subjects{background:var(--card);border-block:1px solid var(--line)}
+.subj{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.open{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:var(--on-navy);border-radius:14px;padding:28px;display:grid;gap:12px}
+.open h3{font-size:1.9rem}.open p{color:var(--on-navy-muted)}.open ul{margin:0;padding-left:1.1em;color:var(--on-navy-muted);display:grid;gap:4px;font-size:.95rem}
+.tagopen{justify-self:start;font-size:.75rem;font-weight:700;letter-spacing:.1em;background:var(--sun-fill);color:#1b1300;border-radius:999px;padding:.2em .9em}
+.votes{display:grid;gap:8px}.votes h3{font-size:1.2rem;margin-bottom:4px}
+.vote{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;position:relative;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);overflow:hidden;font:1rem var(--font);color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.vote::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--sea-soft);transition:width .4s}.vote span{position:relative}.vote .n{font-variant-numeric:tabular-nums;font-weight:700}
+.vote[aria-pressed=true]{border-color:var(--sun-fill)}.vote[aria-pressed=true]::before{background:var(--sun-fill);opacity:.45}
+@media (max-width:820px){.subj{grid-template-columns:1fr}}
+</style>
+<section id="subjects"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Subjects</p><h2>Geography is open. You choose what opens next.</h2></div>
+  <div class="subj">
+    <div class="open"><span class="tagopen">OPEN NOW</span><h3>Geography</h3><p>For geographers and allied fields: GIS, remote sensing, environment, planning, population and disaster studies.</p>
+      <ul><li>Campus chapters and a live Podium of departments</li><li>Conferences, careers, exams and fellowships board</li><li>National Inter-Department Geography Championship</li></ul>
+      <a class="btn" href="https://geography.schooltocampus.com" style="justify-self:start">Enter Geography</a></div>
+    <div class="votes"><h3>Vote for the next subject <span class="sample">sample counts</span></h3><div id="voteList" style="display:grid;gap:8px"></div><p class="hint" id="voteHint">One vote each. The subject that reaches 500 first opens next.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--ink)}
+.tiles div{padding:22px 20px 6px 0;margin-right:20px;border-right:1px dashed var(--line);display:grid;gap:8px;align-content:start}.tiles div:last-child{border-right:0;margin-right:0}
+.tiles .k{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sea)}.tiles h3{font-size:1.2rem}.tiles p{color:var(--muted);font-size:.93rem}
+@media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}.tiles div{border-right:0}}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}}
+</style>
+<section id="inside"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">What you get</p><h2>Four reasons to come back every week</h2></div>
+  <div class="tiles">
+    <div><span class="k">Belong</span><h3>Campus chapters</h3><p>Your school or department has its own chapter, with a student lead, a faculty mentor and a place on the leaderboard.</p></div>
+    <div><span class="k">Find</span><h3>Opportunity board</h3><p>Conferences, jobs, exams and fellowships, in India and abroad, refreshed every Wednesday and emailed to members.</p></div>
+    <div><span class="k">Compete</span><h3>Championships</h3><p>Inter-department contests built on field work and speaking, so the effort is your own.</p></div>
+    <div><span class="k">Be seen</span><h3>The Podium</h3><p>A public wall of students and faculty by department, plus a monthly live talk.</p></div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--sea-soft);border-radius:14px;padding:26px}
+.mono{width:84px;height:84px;border-radius:50%;background:var(--sea);color:var(--card);display:grid;place-items:center;font-size:1.8rem;font-weight:700}
+.family{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.family a{border:1.5px solid var(--line);border-radius:999px;padding:.35em 1em;text-decoration:none;color:var(--ink);background:var(--card);font-size:.95rem}
+.faq{display:grid;gap:8px;max-width:48rem;margin-top:44px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}.faq summary{font-weight:600;cursor:pointer}.faq p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.close{background:var(--navy);color:var(--on-navy);padding:56px 0}.close .wrap{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}.close h2{font-size:1.8rem}
+footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
+</style>
+<section id="about" style="padding-top:0"><div class="wrap">
+  <div class="about"><div class="mono" aria-hidden="true">MJ</div><div><p class="eyebrow">Founder</p><h3 style="font-size:1.4rem">Dr. Manishika Jain</h3><p style="color:var(--muted)">School to Campus is an Examrace initiative. It brings students and faculty onto one podium so that learning, opportunities and recognition reach every campus.</p></div></div>
+  <div class="family"><span class="hint" style="align-self:center">From the same family:</span><a href="https://www.examrace.com/">Examrace</a><a href="https://www.doorsteptutor.com/">DoorstepTutor</a><a href="https://www.exampyq.com/">ExamPYQ</a></div>
+  <div class="faq">
+    <details><summary>Who is this for?</summary><p>Students and teachers at every stage, from school to post-doctoral research, in India or anywhere in the world. It is free.</p></details>
+    <details><summary>My subject is not open yet. Can I still join?</summary><p>Yes. Vote for it, and you will be invited as a founding member when it opens.</p></details>
+    <details><summary>What is shown publicly?</summary><p>Only your name, designation, campus and photo, and only with your consent. Email and phone are never shown.</p></details>
+  </div>
+</div></section>
+<div class="close"><div class="wrap"><h2>Your campus is waiting for you.</h2><a class="btn" href="#join">Find your campus</a></div></div>
+<footer><div class="wrap">School to Campus · www.schooltocampus.com · An Examrace initiative. Homepage concept with sample data.</div></footer>
+
+<script>
+// ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
+const UNIS=[
+["Jawaharlal Nehru University","New Delhi",["jnu","csrd"],14],["University of Delhi","Delhi",["du","delhi university","delhi school of economics","dse"],22],
+["Banaras Hindu University","Varanasi",["bhu","kashi hindu vishwavidyalaya"],19],["Aligarh Muslim University","Aligarh",["amu"],16],
+["Jamia Millia Islamia","New Delhi",["jmi","jamia"],9],["University of Allahabad","Prayagraj",["au","allahabad university","prayagraj university"],12],
+["University of Calcutta","Kolkata",["cu","calcutta university","kolkata university"],11],["University of Mumbai","Mumbai",["mu","mumbai university","bombay university"],7],
+["Savitribai Phule Pune University","Pune",["sppu","pune university","university of pune","uop"],13],["University of Madras","Chennai",["madras university","unom"],6],
+["Panjab University","Chandigarh",["pu","punjab university chandigarh"],10],["University of Rajasthan","Jaipur",["uor","rajasthan university","ru jaipur"],15],
+["Mohanlal Sukhadia University","Udaipur",["mlsu","sukhadia university"],8],["Gauhati University","Guwahati",["gu","guwahati university"],9],
+["North-Eastern Hill University","Shillong",["nehu"],7],["University of Kashmir","Srinagar",["ku","kashmir university"],8],
+["Kumaun University","Nainital",["ku","kumaon university"],5],["Hemvati Nandan Bahuguna Garhwal University","Srinagar Garhwal",["hnbgu","garhwal university","hnb garhwal"],6],
+["Patna University","Patna",["pu"],7],["Utkal University","Bhubaneswar",["uu"],6],["Osmania University","Hyderabad",["ou"],8],
+["University of Mysore","Mysuru",["uom","mysore university"],5],["Bangalore University","Bengaluru",["bu","bengaluru university"],4],
+["University of Kerala","Thiruvananthapuram",["kerala university"],4],["Visva-Bharati","Santiniketan",["visva bharati university","vb","santiniketan"],6],
+["University of Burdwan","Bardhaman",["bu","burdwan university"],7],["Kurukshetra University","Kurukshetra",["kuk","ku"],9],
+["Maharshi Dayanand University","Rohtak",["mdu"],8],["Punjabi University","Patiala",["pup","pu patiala"],5],
+["Dr. Harisingh Gour Vishwavidyalaya","Sagar",["dhsgsu","sagar university","dr hari singh gour university"],4],["University of Lucknow","Lucknow",["lu","lucknow university"],10],
+["Deen Dayal Upadhyaya Gorakhpur University","Gorakhpur",["ddu","ddugu","gorakhpur university"],6],["Central University of Haryana","Mahendergarh",["cuh"],5],
+["Presidency University","Kolkata",["pu","presidency college"],6],["Indian Institute of Remote Sensing","Dehradun",["iirs"],7],
+["Shivaji University","Kolhapur",["suk"],5],["Maharaja Sayajirao University of Baroda","Vadodara",["msu","msu baroda","baroda university"],5],
+["Gujarat University","Ahmedabad",["gu"],4],["University of Oxford","United Kingdom",["oxford","oxford university"],3],["University of Cambridge","United Kingdom",["cambridge","cambridge university"],2],["University College London","United Kingdom",["ucl"],2],["National University of Singapore","Singapore",["nus"],3],["Tribhuvan University","Kathmandu, Nepal",["tu"],4],["University of Dhaka","Bangladesh",["du","dhaka university"],3],["University of Colombo","Sri Lanka",["colombo university"],2],["Clark University","Worcester, USA",["clark"],1],["University of Tokyo","Japan",["utokyo","tokyo university"],1],["Ranchi University","Ranchi",["ru"],5],["Bharathidasan University","Tiruchirappalli",["bdu"],4]
+].map(([n,c,a,m],i)=>({id:i,n,c,m,keys:null,a}));
+const STOP=new Set(["of","the","and","for","dr"]);
+const norm=s=>s.toLowerCase().replace(/&/g," and ").replace(/\buniv\b\.?/g,"university").replace(/\bvishwavidyalaya\b/g,"university").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const acro=s=>norm(s).split(" ").filter(w=>!STOP.has(w)).map(w=>w[0]).join("");
+UNIS.forEach(u=>{u.nn=norm(u.n);u.keys=new Set([u.nn,acro(u.n),norm(u.n+" "+u.c),...u.a.map(norm)])});
+function lev(a,b){if(Math.abs(a.length-b.length)>3)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+// Returns campuses ranked by how well they match what was typed
+function resolve(q){const s=norm(q);if(s.length<2)return[];const noSpace=s.replace(/ /g,"");const words=s.split(" ").filter(w=>!STOP.has(w)&&w!=="university");
+  return UNIS.map(u=>{let sc=0;
+    if(u.keys.has(s)||u.keys.has(noSpace))sc=100;
+    else if(u.nn.startsWith(s)||[...u.keys].some(k=>k.length>3&&k.startsWith(s)))sc=80;
+    else if(s.length>3&&(u.nn.includes(s)||norm(u.c).startsWith(s)))sc=65;
+    else{const hit=words.filter(w=>w.length>2&&(u.nn.split(" ").some(x=>x.startsWith(w)||(w.length>4&&lev(x,w)<=1))||norm(u.c)===w)).length;
+      if(words.length&&hit)sc=30+40*hit/words.length;
+      else if(s.length>5&&[...u.keys].some(k=>lev(k,s)<=2))sc=55}
+    return{u,sc}}).filter(x=>x.sc>=45).sort((a,b)=>b.sc-a.sc||b.u.m-a.u.m).slice(0,4)}
+
+
+const $=id=>document.getElementById(id);let picked=null,subject="Geography";
+function showMatches(){const q=$("uniInput").value,r=resolve(q),ul=$("matches");ul.innerHTML="";const exact=r.filter(x=>x.sc===100);
+  $("findHint").textContent=!q.trim()?"Type a short name or the full name. Everyone from one campus lands in the same chapter.":exact.length>1?`${exact.length} campuses use "${q.trim().toUpperCase()}". Which one is yours?`:exact.length===1?"Found your campus.":r.length?"Did you mean one of these?":"We do not have this campus yet.";
+  r.forEach(({u})=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML="<b></b>, <i></i>";b.querySelector("b").textContent=u.n;b.querySelector("i").textContent=u.c;b.onclick=()=>pick(u);li.append(b);ul.append(li)});
+  if(norm(q).length>=4&&!exact.length){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="new";b.innerHTML="Add <b></b> as a new campus";b.querySelector("b").textContent=q.trim();b.onclick=()=>pick({n:q.trim(),c:"new campus",isNew:true});li.append(b);ul.append(li)}}
+function pick(u){picked=u;$("stepFind").hidden=true;$("stepGo").hidden=false;$("pickedName").textContent=u.n;$("pickedMeta").textContent=u.isNew?"New campus. You will be its founding member.":u.c;setSubject("Geography")}
+$("uniInput").addEventListener("input",showMatches);
+$("uniInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const r=resolve($("uniInput").value);if(r.length===1||(r[0]&&r[0].sc===100&&(!r[1]||r[1].sc<100)))pick(r[0].u)}});
+$("changeUni").onclick=()=>{$("stepGo").hidden=true;$("stepFind").hidden=false;$("uniInput").focus()};
+$("join").addEventListener("submit",e=>e.preventDefault());
+
+// ---------- Subjects and votes ----------
+const NEXT=[["Environmental Science",212],["Geology and Earth Sciences",164],["Economics",131],["History",118],["Political Science",97],["Sociology",74]];let voted=null;
+const so=$("subOpts");["Geography",...NEXT.map(x=>x[0])].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>setSubject(n);so.append(b)});
+function setSubject(n){subject=n;[...so.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===n));const open=n==="Geography",g=$("goBtn");
+  $("subHint").textContent=open?`Geography is open. You will join the ${picked?picked.n:"campus"} chapter there.`:`${n} is not open yet. Vote for it and start in Geography's allied community meanwhile.`;
+  g.textContent=open?"Continue to Geography":`Vote for ${n}`;g.href=open?"https://geography.schooltocampus.com":"#subjects";g.onclick=open?null:()=>castVote(n)}
+function renderVotes(){const max=Math.max(...NEXT.map(x=>x[1])),box=$("voteList");box.innerHTML="";NEXT.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="vote";b.setAttribute("aria-pressed",voted===x[0]);b.style.setProperty("--w",x[1]/max*100+"%");
+  b.innerHTML=`<span></span><span class="n">${x[1]}</span>`;b.firstChild.textContent=x[0];b.onclick=()=>castVote(x[0]);box.append(b)})}
+function castVote(n){if(voted===n)return;NEXT.forEach(x=>{if(x[0]===voted)x[1]--;if(x[0]===n)x[1]++});voted=n;$("voteHint").textContent=`Your vote is with ${n}. Tap another subject to move it.`;renderVotes()}
+renderVotes();
+
+// ---------- The climb ----------
+const STAGES=[["School","Classes 9 to 12",[["See where a subject leads","Real students and teachers show what comes after class 12."],["Play the weekly puzzle","Map Monday is open to every school."],["Enter the school category","Championship entries from schools are judged separately."]]],
+["Undergraduate","BA and BSc",[["Join your campus chapter","Meet seniors and faculty from your own department."],["Compete for your department","Certificates and a public profile for your CV."],["Plan your master's","CUET PG preparation, linked from one place."]]],
+["Postgraduate","MA and MSc",[["Prepare for NET and JRF","Study circles inside each chapter, paired by paper."],["Find your first conference","A dated board of calls, in India and abroad."],["Build a portfolio","Field entries and theory talks, published under your name."]]],
+["Research","MPhil, PhD, post-doc",[["Track fellowships","Indian and international funding with windows marked."],["Use the abstract clinic","Peer review before each conference deadline."],["Mentor a chapter","Leadership that selection committees notice."]]],
+["Teaching","School and university faculty",[["Claim your department","Verified faculty lead their chapter on the Podium."],["Post events and openings","Reach students in every department at once."],["Join the jury","Judge entries and host a Podium talk."]]]];
+const PTS=[[100,178],[300,140],[500,104],[700,66],[900,34]];let cur=1;
+function drawClimb(){const line="M0,205 C40,200 70,186 "+PTS.map((p,i)=>`${p[0]},${p[1]}`+(i<4?` C${p[0]+70},${p[1]-4} ${PTS[i+1][0]-80},${PTS[i+1][1]+18}`:"")).join(" ")+" C950,26 980,22 1000,20";
+  const upto="M0,205 C40,200 70,186 "+PTS.slice(0,cur+1).map((p,i)=>`${p[0]},${p[1]}`+(i<cur?` C${p[0]+70},${p[1]-4} ${PTS[i+1][0]-80},${PTS[i+1][1]+18}`:"")).join(" ");
+  $("profileSvg").innerHTML=[60,110,160].map(y=>`<line x1="0" x2="1000" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 6"/>`).join("")+
+   `<path d="${line} L1000,230 L0,230Z" fill="var(--sea-soft)"/><path d="${line}" fill="none" stroke="var(--line)" stroke-width="3"/><path d="${upto}" fill="none" stroke="var(--sea)" stroke-width="4" stroke-linecap="round"/>`+
+   PTS.map((p,i)=>`<line x1="${p[0]}" x2="${p[0]}" y1="${p[1]}" y2="230" stroke="var(--line)"/><circle cx="${p[0]}" cy="${p[1]}" r="${i===cur?13:8}" fill="${i===cur?"var(--sun-fill)":i<cur?"var(--sea)":"var(--card)"}" stroke="${i===cur?"var(--ink)":"var(--sea)"}" stroke-width="2.5" data-i="${i}" style="cursor:pointer"/>`).join("")+
+   `<text x="${PTS[cur][0]}" y="${PTS[cur][1]-22}" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="17" fill="var(--ink)">You are here</text>`;
+  [...$("stops").children].forEach((b,i)=>b.setAttribute("aria-selected",i===cur));
+  $("stagePanel").innerHTML=STAGES[cur][2].map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")+'<a class="btn" href="#join">Start at this stage</a>'}
+STAGES.forEach((s,i)=>{const b=document.createElement("button");b.role="tab";b.innerHTML=`${s[0]}<small>${s[1]}</small>`;b.onclick=()=>{cur=i;drawClimb()};$("stops").append(b)});
+$("profileSvg").addEventListener("click",e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined){cur=+i;drawClimb()}});
+drawClimb();
+
+// ---------- Hero contour lines ----------
+(function(){const c=$("contours"),x=c.getContext("2d");function draw(){const w=c.width=c.offsetWidth,h=c.height=c.offsetHeight;x.clearRect(0,0,w,h);x.lineWidth=1;
+  [[.78*w,.25*h,7],[.12*w,.85*h,6],[.5*w,1.05*h,5]].forEach(([cx,cy,n],p)=>{for(let i=1;i<=n;i++){x.beginPath();x.strokeStyle=i%3===0?"rgba(242,177,52,.55)":"rgba(160,215,190,.35)";
+    for(let t=0;t<=6.3;t+=.05){const r=i*38*(1+.18*Math.sin(3*t+p*2+i*.3)+.1*Math.cos(5*t-p+i*.5));const px=cx+r*Math.cos(t)*1.25,py=cy+r*Math.sin(t);t?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.stroke()}})}
+  draw();addEventListener("resize",draw)})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
