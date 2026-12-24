@@ -166,6 +166,9 @@ footer{padding:28px 0;font-size:.88rem;color:var(--muted)}
 <footer><div class="wrap">School to Campus · www.schooltocampus.com · An Examrace initiative.</div></footer>
 
 <script>
+// Links to other websites open in a new tab
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&u.host!==location.host){a.target="_blank";if(!/noopener/.test(a.rel))a.rel=(a.rel+" noopener").trim()}}catch(x){}},true);
+
 // ---------- Campus directory: canonical name, city, extra aliases, sample member count ----------
 const UNIS=[
 ["Jawaharlal Nehru University","New Delhi",["jnu","csrd"],14],["University of Delhi","Delhi",["du","delhi university","delhi school of economics","dse"],22],
