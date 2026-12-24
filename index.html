@@ -93,7 +93,15 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
       <div id="stepGo" hidden style="display:grid;gap:14px">
         <div class="picked"><div><b id="pickedName"></b><div class="hint" id="pickedMeta"></div></div><button type="button" id="changeUni">Change</button></div>
         <div><span class="lab" id="subLab">Your subject</span><div class="opts" id="subOpts" role="group" aria-labelledby="subLab"></div></div>
+        <div><span class="lab" id="roleLab">I am a</span><div class="opts" id="roleOpts" role="group" aria-labelledby="roleLab"><button type="button" aria-pressed="true" data-r="Student">Student</button><button type="button" aria-pressed="false" data-r="Teacher">Teacher</button></div></div>
+        <div style="display:grid;gap:10px">
+          <div><label for="hName">Your name</label><input type="text" id="hName" autocomplete="name"></div>
+          <div><label for="hEmail">Email</label><input type="text" id="hEmail" inputmode="email" autocomplete="email"></div>
+          <div><label for="hPhone">WhatsApp number (optional)</label><input type="text" id="hPhone" inputmode="tel" autocomplete="tel"></div>
+          <div><label for="hInterest">What else would you like to study here? (optional)</label><input type="text" id="hInterest" placeholder="Any subject or interest area, e.g. Anthropology, Commerce, Data science"><p class="hint" style="margin-top:4px">We open new subjects based on what you ask for.</p></div>
+        </div>
         <p class="hint" id="subHint"></p>
+        <p class="hint" id="hErr" role="alert" style="color:#c0392b" hidden></p>
         <a class="btn" id="goBtn" href="https://geography.schooltocampus.com/" style="text-align:center">Continue to Geography</a>
       </div>
     </form>
@@ -299,7 +307,21 @@ const NEXT=[["Environmental Science",0],["Geology and Earth Sciences",0],["Econo
 const so=$("subOpts");["Geography",...NEXT.map(x=>x[0])].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>setSubject(n);so.append(b)});
 function setSubject(n){subject=n;[...so.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===n));const open=n==="Geography",g=$("goBtn");
   $("subHint").textContent=open?`Geography is open. You will join ${picked?picked.n:"your campus"} there.`:`${n} is not open yet. Vote for it and start in Geography's allied community meanwhile.`;
-  g.textContent=open?"Continue to Geography":`Vote for ${n}`;g.href=open?GEO+"?campus="+encodeURIComponent(picked?picked.n:"")+"#join":"#subjects";g.onclick=open?null:()=>castVote(n)}
+  g.textContent=open?"Send and continue to Geography":`Send and vote for ${n}`;g.href="#";g.onclick=e=>{e.preventDefault();sendHome()}}
+let role="Student",sentHome=false;
+[...$("roleOpts").children].forEach(b=>b.onclick=()=>{role=b.dataset.r;[...$("roleOpts").children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+function geoLink(){return GEO+"?campus="+encodeURIComponent(picked?picked.n:"")+(role==="Teacher"?"&join=faculty":"")+"#join"}
+async function sendHome(){const g=$("goBtn"),err=$("hErr"),nm=$("hName").value.trim(),em=$("hEmail").value.trim(),open=subject==="Geography";err.hidden=true;
+  if(sentHome&&open){location.href=geoLink();return}
+  if(!nm){err.hidden=false;err.textContent="Enter your name.";$("hName").focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){err.hidden=false;err.textContent="Enter a valid email address.";$("hEmail").focus();return}
+  const was=g.textContent;g.textContent="Sending…";g.style.pointerEvents="none";
+  try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({kind:"home",name:nm,email:em,phone:$("hPhone").value.trim(),campus:picked?picked.n:"",subject:subject,role:role,interest:$("hInterest").value.trim()})}),j=await r.json();
+    if(!j.ok){err.hidden=false;err.textContent=j.error||"Could not send. Please try again.";g.textContent=was;g.style.pointerEvents="";return}}
+  catch(x){err.hidden=false;err.textContent="Could not reach the server. Check your connection and try again.";g.textContent=was;g.style.pointerEvents="";return}
+  sentHome=true;g.style.pointerEvents="";
+  if(open){$("subHint").textContent=`Thank you, ${nm}. Taking you to Geography to finish joining ${picked?picked.n:"your campus"}…`;g.textContent="Continue to Geography";g.href=geoLink();g.onclick=null;setTimeout(()=>{location.href=geoLink()},900)}
+  else{castVote(subject);$("subHint").textContent=`Thank you, ${nm}. Your vote for ${subject} is in, and we will let you know when it opens. Meanwhile, Geography is open for allied subjects.`;g.textContent="Continue to Geography";g.href=geoLink();g.onclick=null}}
 let saving=false,loaded=false;
 function voteHint(t){$("voteHint").textContent=t}
 function renderVotes(){const max=Math.max(1,...NEXT.map(x=>x[1])),total=NEXT.reduce((a,x)=>a+x[1],0),box=$("voteList");box.innerHTML="";NEXT.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="vote";b.setAttribute("aria-pressed",voted===x[0]);b.style.setProperty("--w",x[1]/max*100+"%");b.disabled=saving;
