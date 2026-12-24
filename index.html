@@ -243,7 +243,7 @@ function setSubject(n){subject=n;[...so.children].forEach(b=>b.setAttribute("ari
 function renderVotes(){const max=Math.max(1,...NEXT.map(x=>x[1])),box=$("voteList");box.innerHTML="";NEXT.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="vote";b.setAttribute("aria-pressed",voted===x[0]);b.style.setProperty("--w",x[1]/max*100+"%");
   b.innerHTML=`<span></span><span class="n">${x[1]||""}</span>`;b.firstChild.textContent=x[0];b.onclick=()=>castVote(x[0]);box.append(b)})}
 async function castVote(n){if(voted===n)return;if(!SCRIPT_URL){$("voteHint").textContent="Voting opens in a few minutes. Please try again shortly.";return}
-  let vid="";try{vid=localStorage.getItem("stcVoter")||Math.random().toString(36).slice(2);localStorage.setItem("stcVoter",vid)}catch(e){}
+  let vid="";try{vid=localStorage.getItem("stcVoter")||"";if(!vid){vid=Math.random().toString(36).slice(2);localStorage.setItem("stcVoter",vid)}}catch(e){}if(!vid)vid="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({kind:"vote",subject:n,voter:vid})}),j=await r.json();if(!j.ok)throw 0;
     NEXT.forEach(x=>{if(x[0]===voted&&x[1]>0)x[1]--;if(x[0]===n)x[1]++});voted=n;try{localStorage.setItem("stcVote",n)}catch(e){}
     $("voteHint").textContent=`Your vote is with ${n}. Tap another subject to move it.`;renderVotes()}
