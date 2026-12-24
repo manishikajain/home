@@ -119,7 +119,7 @@ section{padding:72px 0}.sec-head{display:grid;gap:10px;max-width:46rem;margin-bo
 .votes{display:grid;gap:8px}.votes h3{font-size:1.2rem;margin-bottom:4px}
 .vote{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;position:relative;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);overflow:hidden;font:1rem var(--font);color:var(--ink);cursor:pointer;text-align:left;width:100%}
 .vote::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--sea-soft);transition:width .4s}.vote span{position:relative}.vote .n{font-variant-numeric:tabular-nums;font-weight:700}
-.vote[aria-pressed=true]{border-color:var(--sun-fill)}.vote[aria-pressed=true]::before{background:var(--sun-fill);opacity:.45}
+.vote:disabled{cursor:wait;opacity:.85}.vote[aria-pressed=true]{border-color:var(--sun-fill)}.vote[aria-pressed=true]::before{background:var(--sun-fill);opacity:.45}
 @media (max-width:820px){.subj{grid-template-columns:1fr}}
 </style>
 <section id="subjects"><div class="wrap">
@@ -240,16 +240,22 @@ const so=$("subOpts");["Geography",...NEXT.map(x=>x[0])].forEach(n=>{const b=doc
 function setSubject(n){subject=n;[...so.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===n));const open=n==="Geography",g=$("goBtn");
   $("subHint").textContent=open?`Geography is open. You will join the ${picked?picked.n:"campus"} chapter there.`:`${n} is not open yet. Vote for it and start in Geography's allied community meanwhile.`;
   g.textContent=open?"Continue to Geography":`Vote for ${n}`;g.href=open?GEO+"?campus="+encodeURIComponent(picked?picked.n:"")+"#join":"#subjects";g.onclick=open?null:()=>castVote(n)}
-function renderVotes(){const max=Math.max(1,...NEXT.map(x=>x[1])),box=$("voteList");box.innerHTML="";NEXT.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="vote";b.setAttribute("aria-pressed",voted===x[0]);b.style.setProperty("--w",x[1]/max*100+"%");
-  b.innerHTML=`<span></span><span class="n">${x[1]||""}</span>`;b.firstChild.textContent=x[0];b.onclick=()=>castVote(x[0]);box.append(b)})}
-async function castVote(n){if(voted===n)return;if(!SCRIPT_URL){$("voteHint").textContent="Voting opens in a few minutes. Please try again shortly.";return}
+let saving=false,loaded=false;
+function voteHint(t){$("voteHint").textContent=t}
+function renderVotes(){const max=Math.max(1,...NEXT.map(x=>x[1])),total=NEXT.reduce((a,x)=>a+x[1],0),box=$("voteList");box.innerHTML="";NEXT.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="vote";b.setAttribute("aria-pressed",voted===x[0]);b.style.setProperty("--w",x[1]/max*100+"%");b.disabled=saving;
+  b.innerHTML=`<span></span><span class="n">${loaded?x[1]:""}</span>`;b.firstChild.textContent=x[0];b.onclick=()=>castVote(x[0]);box.append(b)});
+  if(!saving)voteHint(!loaded?"Loading votes…":voted?`Your vote is with ${voted}. Tap another subject to move it. ${total} vote${total===1?"":"s"} so far.`:`Tap a subject to vote. ${total} vote${total===1?"":"s"} so far. The subject that reaches 500 first opens next.`)}
+async function castVote(n){if(voted===n||saving)return;if(!SCRIPT_URL){voteHint("Voting opens in a few minutes. Please try again shortly.");return}
   let vid="";try{vid=localStorage.getItem("stcVoter")||"";if(!vid){vid=Math.random().toString(36).slice(2);localStorage.setItem("stcVoter",vid)}}catch(e){}if(!vid)vid="v"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const prev=voted,snap=NEXT.map(x=>x[1]);
+  NEXT.forEach(x=>{if(x[0]===prev&&x[1]>0)x[1]--;if(x[0]===n)x[1]++});voted=n;saving=true;renderVotes();voteHint(`Saving your vote for ${n}…`);
   try{const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({kind:"vote",subject:n,voter:vid})}),j=await r.json();if(!j.ok)throw 0;
-    NEXT.forEach(x=>{if(x[0]===voted&&x[1]>0)x[1]--;if(x[0]===n)x[1]++});voted=n;try{localStorage.setItem("stcVote",n)}catch(e){}
-    $("voteHint").textContent=`Your vote is with ${n}. Tap another subject to move it.`;renderVotes()}
-  catch(e){$("voteHint").textContent="Could not record your vote. Please try again."}}
-(async function(){if(!SCRIPT_URL)return;try{const j=await(await fetch(SCRIPT_URL)).json();if(j&&j.votes){NEXT.forEach(x=>x[1]=j.votes[x[0]]||0);renderVotes()}}catch(e){}})();
-renderVotes();
+    try{localStorage.setItem("stcVote",n)}catch(e){}saving=false;renderVotes()}
+  catch(e){NEXT.forEach((x,i)=>x[1]=snap[i]);voted=prev;saving=false;renderVotes();voteHint("Could not save your vote. Please check your connection and tap again.")}}
+async function loadVotes(){if(!SCRIPT_URL){loaded=true;renderVotes();return}
+  try{const j=await(await fetch(SCRIPT_URL,{cache:"no-store"})).json();if(j&&j.votes)NEXT.forEach(x=>x[1]=j.votes[x[0]]||0)}catch(e){}
+  loaded=true;if(!saving)renderVotes()}
+renderVotes();loadVotes();
 
 // ---------- The climb ----------
 const STAGES=[["School","Classes 9 to 12",[["See where a subject leads","Real students and teachers show what comes after class 12."],["Play the weekly puzzle","Map Monday is open to every school."],["Enter the school category","Championship entries from schools are judged separately."]]],
