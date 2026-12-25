@@ -1,0 +1,603 @@
+{
+ "updated": "2026-12-25",
+ "items": [
+  {
+   "t": "job",
+   "f": "eng",
+   "title": "Engineer Trainee",
+   "org": "BHEL",
+   "when": "Last date: 28 Dec 2026",
+   "until": "2026-12-28",
+   "detail": "200 posts for engineering graduates. Online exam in January.",
+   "url": "https://careers.bhel.in/"
+  },
+  {
+   "t": "job",
+   "f": "eng res",
+   "title": "Scientific Officer (OCES/DGFS)",
+   "org": "BARC",
+   "when": "Last date: 12 Jan 2027",
+   "until": "2027-01-12",
+   "detail": "B.E., B.Tech or M.Sc. with 60%, plus a valid GATE score.",
+   "url": "https://www.barc.gov.in/"
+  },
+  {
+   "t": "job",
+   "f": "med",
+   "title": "Medical Officer",
+   "org": "Damodar Valley Corporation",
+   "when": "Last date: 4 Jan 2027",
+   "until": "2027-01-04",
+   "detail": "16 posts. MBBS and one year of experience after internship.",
+   "url": "https://www.dvc.gov.in/"
+  },
+  {
+   "t": "job",
+   "f": "med",
+   "title": "Medical Officer and Nurse",
+   "org": "Heavy Water Board",
+   "when": "Last date: 6 Jan 2027",
+   "until": "2027-01-06",
+   "detail": "15 posts: 9 nurses and 6 medical officers.",
+   "url": "https://www.hwb.gov.in/"
+  },
+  {
+   "t": "job",
+   "f": "law gov",
+   "title": "Assistant Legislative Counsel",
+   "org": "UPSC, New Delhi",
+   "when": "Last date: 1 Jan 2027",
+   "until": "2027-01-01",
+   "detail": "8 posts in the Indian Legal Service. Law degree and a qualifying route needed.",
+   "url": "https://upsconline.nic.in/"
+  },
+  {
+   "t": "job",
+   "f": "law",
+   "title": "Legal Officer (contract)",
+   "org": "IIM Sambalpur",
+   "when": "Last date: 11 Jan 2027",
+   "until": "2027-01-11",
+   "detail": "One contract post for two years at first. An application fee applies.",
+   "url": "https://iimsambalpur.ac.in/"
+  },
+  {
+   "t": "job",
+   "f": "law bank",
+   "title": "Officer Grade A, Legal",
+   "org": "SEBI",
+   "when": "Opens: 29 Jan 2027",
+   "until": "2027-01-31",
+   "detail": "26 posts announced for LLB graduates up to 30 years of age. Last date not announced yet.",
+   "url": "https://www.sebi.gov.in/"
+  },
+  {
+   "t": "job",
+   "f": "teach",
+   "title": "Assistant Professor, 6 subjects",
+   "org": "Central University of Jharkhand",
+   "when": "Walk-in: 7 Jan 2027",
+   "until": "2027-01-07",
+   "detail": "English, Hindi, History, Geography, Economics and Political Science. Contract posts for the B.A. B.Ed. programme.",
+   "url": "https://cuj.ac.in/file/Advt.Int.B.A.B.Ed.dec2026.pdf"
+  },
+  {
+   "t": "job",
+   "f": "teach",
+   "title": "School teachers (PGT, TGT, PRT)",
+   "org": "Bal Bharati Public School, Noida",
+   "when": "Last date: 11 Jan 2027",
+   "until": "2027-01-11",
+   "detail": "Many subjects, for the 2027–28 session.",
+   "url": "https://bbpsnoida.balbharati.org/"
+  },
+  {
+   "t": "job",
+   "f": "teach res",
+   "title": "71 teaching posts",
+   "org": "Sikkim University",
+   "when": "Last date: 25 Jan 2027",
+   "until": "2027-01-25",
+   "detail": "Professor to Assistant Professor in many departments.",
+   "url": "https://www.cus.ac.in/"
+  },
+  {
+   "t": "job",
+   "f": "res eng",
+   "title": "JRF, Project Associate and Scientist",
+   "org": "North Eastern Space Applications Centre",
+   "when": "Walk-in: 6 to 8 Jan 2027",
+   "until": "2027-01-08",
+   "detail": "12 project posts in remote sensing, GIS, engineering and science.",
+   "url": "https://nesac.gov.in/category/career/"
+  },
+  {
+   "t": "job",
+   "f": "gov",
+   "title": "Civil Services Examination 2027",
+   "org": "UPSC",
+   "when": "Apply: 13 Jan to 2 Feb 2027",
+   "until": "2027-02-02",
+   "detail": "For graduates in any subject. Prelims on 23 May 2027.",
+   "url": "https://upsc.gov.in/"
+  },
+  {
+   "t": "job",
+   "f": "bank agri",
+   "title": "Assistant Manager, Grade A",
+   "org": "NABARD",
+   "when": "Last date: 11 Jan 2027",
+   "until": "2027-01-11",
+   "detail": "158 posts. Phase 1 exam on 1 February 2027.",
+   "url": "https://www.nabard.org/"
+  },
+  {
+   "t": "job",
+   "f": "bank",
+   "title": "Specialist Officers",
+   "org": "State Bank of India",
+   "when": "Last date: 11 Jan 2027",
+   "until": "2027-01-11",
+   "detail": "Fixed-term specialist posts. See each advertisement for eligibility.",
+   "url": "https://sbi.bank.in/web/careers/current-openings"
+  },
+  {
+   "t": "job",
+   "f": "bank gov",
+   "title": "Administrative Officer",
+   "org": "Oriental Insurance",
+   "when": "Apply: 29 Dec to 12 Jan 2027",
+   "until": "2027-01-12",
+   "detail": "596 posts: 200 generalist and 396 specialist.",
+   "url": "https://orientalinsurance.org.in/"
+  },
+  {
+   "t": "job",
+   "f": "agri",
+   "title": "Technical Assistant (T-3 and T-4)",
+   "org": "ICAR, through ASRB",
+   "when": "Last date: 6 Jan 2027",
+   "until": "2027-01-06",
+   "detail": "1,393 posts. Relevant bachelor's degree, age 21 to 30.",
+   "url": "https://www.asrb.org.in/"
+  },
+  {
+   "t": "job",
+   "f": "agri res",
+   "title": "Young Professional",
+   "org": "ICAR-IARI, New Delhi",
+   "when": "Last date: 6 Jan 2027",
+   "until": "2027-01-06",
+   "detail": "4 posts. Apply by email. Online interview on 11 January.",
+   "url": "https://www.iari.res.in/"
+  },
+  {
+   "t": "job",
+   "f": "def ug",
+   "title": "B.Tech Cadet Entry",
+   "org": "Indian Navy",
+   "when": "Last date: 11 Jan 2027",
+   "until": "2027-01-11",
+   "detail": "60 seats. Class 12 with 70% in Physics, Chemistry and Maths, and JEE Main 2026.",
+   "url": "https://www.joinindiannavy.gov.in/"
+  },
+  {
+   "t": "intern",
+   "f": "eng",
+   "title": "Internships for college students",
+   "org": "AICTE Internship Portal",
+   "when": "Open all year",
+   "until": "",
+   "detail": "Government portal listing internships across companies and departments.",
+   "url": "https://internship.aicte-india.org/"
+  },
+  {
+   "t": "intern",
+   "f": "eng",
+   "title": "Space centre internship",
+   "org": "ISRO, LPSC",
+   "when": "Opens: 16 Feb 2027",
+   "until": "2027-03-15",
+   "detail": "For B.E. and B.Tech students after the fourth semester. Closes 15 March. No stipend.",
+   "url": "https://www.isro.gov.in/InternshipAndProjects.html"
+  },
+  {
+   "t": "intern",
+   "f": "res eng",
+   "title": "Remote sensing and GIS",
+   "org": "ISRO, IIRS Dehradun",
+   "when": "45 days or more",
+   "until": "",
+   "detail": "For UG, PG and PhD students.",
+   "url": "https://www.iirs.gov.in/content/external-student-internship"
+  },
+  {
+   "t": "intern",
+   "f": "med res",
+   "title": "Short-term research studentship",
+   "org": "ICMR",
+   "when": "Yearly call",
+   "until": "",
+   "detail": "Research project for medical undergraduates. Watch the site for the 2027 call.",
+   "url": "https://www.icmr.gov.in/"
+  },
+  {
+   "t": "intern",
+   "f": "law",
+   "title": "Legal internship",
+   "org": "SEBI, Mumbai",
+   "when": "Apply: 1st to 7th, every month",
+   "until": "",
+   "detail": "For law students, for the following month.",
+   "url": "https://www.sebi.gov.in/"
+  },
+  {
+   "t": "intern",
+   "f": "teach",
+   "title": "Volunteer in a school",
+   "org": "Vidyanjali, Ministry of Education",
+   "when": "Open all year",
+   "until": "",
+   "detail": "Teach or mentor in a government school near you.",
+   "url": "https://vidyanjali.education.gov.in/"
+  },
+  {
+   "t": "intern",
+   "f": "gov",
+   "title": "Policy internship",
+   "org": "NITI Aayog",
+   "when": "Apply: 1st to 10th, every month",
+   "until": "",
+   "detail": "Six weeks to six months. Unpaid. UG, PG and research students.",
+   "url": "https://www.niti.gov.in/internship"
+  },
+  {
+   "t": "intern",
+   "f": "res agri",
+   "title": "Climate, energy and environment",
+   "org": "TERI",
+   "when": "Apply any time",
+   "until": "",
+   "detail": "Email your CV with your dates and area of interest.",
+   "url": "https://www.teriin.org/careers/internship"
+  },
+  {
+   "t": "intern",
+   "f": "bank",
+   "title": "Summer placement",
+   "org": "Reserve Bank of India",
+   "when": "Closes 15 Dec each year",
+   "until": "",
+   "detail": "The 2027 round has closed. Plan for the next one.",
+   "url": "https://opportunities.rbi.org.in/"
+  },
+  {
+   "t": "intern",
+   "f": "agri med",
+   "title": "Food safety internship",
+   "org": "FSSAI",
+   "when": "A new batch every few months",
+   "until": "",
+   "detail": "The January to March batch closed on 23 December. Watch for the next one.",
+   "url": "https://www.fssai.gov.in/"
+  },
+  {
+   "t": "intern",
+   "f": "def eng",
+   "title": "Lab internships",
+   "org": "DRDO",
+   "when": "Each lab sets its dates",
+   "until": "",
+   "detail": "For engineering and science students. Check the lab nearest to you.",
+   "url": "https://www.drdo.gov.in/"
+  },
+  {
+   "t": "skill",
+   "f": "*",
+   "title": "Free courses from IITs",
+   "org": "NPTEL",
+   "when": "Join by 25 Jan 2027",
+   "until": "2027-01-25",
+   "detail": "Learning is free. You pay only for the certificate exam.",
+   "url": "https://nptel.ac.in/"
+  },
+  {
+   "t": "skill",
+   "f": "*",
+   "title": "Free college courses",
+   "org": "SWAYAM",
+   "when": "January batch open",
+   "until": "2027-01-25",
+   "detail": "Hundreds of courses across subjects from Indian universities.",
+   "url": "https://swayam.gov.in/"
+  },
+  {
+   "t": "skill",
+   "f": "eng res agri",
+   "title": "GIS and remote sensing",
+   "org": "OneStopGIS",
+   "when": "Learn any time",
+   "until": "",
+   "detail": "From basics to applied projects.",
+   "url": "https://www.onestopgis.com/"
+  },
+  {
+   "t": "skill",
+   "f": "law",
+   "title": "Intellectual Property",
+   "org": "IIT Madras, on SWAYAM",
+   "when": "Join by 25 Jan 2027",
+   "until": "2027-01-25",
+   "detail": "12-week course. Free to learn.",
+   "url": "https://swayam.gov.in/"
+  },
+  {
+   "t": "skill",
+   "f": "teach",
+   "title": "Teaching courses and material",
+   "org": "DIKSHA",
+   "when": "Learn any time",
+   "until": "",
+   "detail": "Government platform for school teachers.",
+   "url": "https://diksha.gov.in/"
+  },
+  {
+   "t": "skill",
+   "f": "teach",
+   "title": "Education for Sustainable Development",
+   "org": "IIT Kharagpur, on SWAYAM",
+   "when": "Join by 25 Jan 2027",
+   "until": "2027-01-25",
+   "detail": "12-week course. Free to learn.",
+   "url": "https://swayam.gov.in/"
+  },
+  {
+   "t": "skill",
+   "f": "bank",
+   "title": "Finance certifications",
+   "org": "NISM",
+   "when": "Exam any time",
+   "until": "",
+   "detail": "Recognised certificates for securities markets. Exam fee applies.",
+   "url": "https://www.nism.ac.in/"
+  },
+  {
+   "t": "exam",
+   "f": "eng ug",
+   "title": "JEE Main 2027, Session 2",
+   "org": "NTA",
+   "when": "Exam: 2 to 7 Apr 2027",
+   "until": "2027-04-07",
+   "detail": "Forms expected 5 January to 3 February. Dates are tentative.",
+   "url": "https://jeemain.nta.nic.in/",
+   "video": "JEE"
+  },
+  {
+   "t": "exam",
+   "f": "eng",
+   "title": "GATE 2027",
+   "org": "IIT Madras",
+   "when": "Exam: 6 to 21 Feb 2027",
+   "until": "2027-02-21",
+   "detail": "For M.Tech admission and public sector jobs. Result due 19 March.",
+   "url": "https://gate2027.iitm.ac.in/",
+   "video": "GATE"
+  },
+  {
+   "t": "exam",
+   "f": "med ug",
+   "title": "NEET UG 2027",
+   "org": "NTA",
+   "when": "Dates awaited",
+   "until": "",
+   "detail": "For MBBS, BDS and AYUSH. Watch the official site for the form.",
+   "url": "https://neet.nta.nic.in/",
+   "video": "NEET"
+  },
+  {
+   "t": "exam",
+   "f": "law ug",
+   "title": "CLAT",
+   "org": "National Law Universities",
+   "when": "Held every December",
+   "until": "",
+   "detail": "For five-year law and LLM. CLAT 2027 was held on 6 December 2026.",
+   "url": "https://consortiumofnlus.ac.in/"
+  },
+  {
+   "t": "exam",
+   "f": "ug",
+   "title": "CUET UG 2027",
+   "org": "NTA",
+   "when": "Dates awaited",
+   "until": "",
+   "detail": "For central and many other universities.",
+   "url": "https://cuet.nta.nic.in/",
+   "video": "CUET UG"
+  },
+  {
+   "t": "exam",
+   "f": "res teach",
+   "title": "CUET PG 2027",
+   "org": "NTA",
+   "when": "Dates awaited",
+   "until": "",
+   "detail": "For master's courses.",
+   "url": "https://exams.nta.ac.in/",
+   "video": "CUET PG"
+  },
+  {
+   "t": "exam",
+   "f": "res teach",
+   "title": "UGC NET and JRF",
+   "org": "NTA",
+   "when": "Twice a year",
+   "until": "",
+   "detail": "For JRF, Assistant Professor and PhD admission.",
+   "url": "https://ugcnet.nta.ac.in/",
+   "video": "UGC NET"
+  },
+  {
+   "t": "exam",
+   "f": "teach",
+   "title": "CTET",
+   "org": "CBSE",
+   "when": "Dates awaited",
+   "until": "",
+   "detail": "Eligibility test for teaching Classes 1 to 8.",
+   "url": "https://ctet.nic.in/"
+  },
+  {
+   "t": "exam",
+   "f": "gov",
+   "title": "UPSC Civil Services",
+   "org": "UPSC",
+   "when": "Prelims: 23 May 2027",
+   "until": "2027-05-23",
+   "detail": "Mains start on 20 August 2027.",
+   "url": "https://upsc.gov.in/",
+   "video": "UPSC IAS"
+  },
+  {
+   "t": "exam",
+   "f": "bank",
+   "title": "IBPS PO and Clerk",
+   "org": "IBPS",
+   "when": "New calendar due in January",
+   "until": "2027-01-31",
+   "detail": "Main season is June to September.",
+   "url": "https://www.ibps.in/"
+  },
+  {
+   "t": "exam",
+   "f": "agri res",
+   "title": "ASRB NET",
+   "org": "ASRB",
+   "when": "Watch for the next call",
+   "until": "",
+   "detail": "For Assistant Professor posts in agricultural universities.",
+   "url": "https://www.asrb.org.in/",
+   "video": "ASRB"
+  },
+  {
+   "t": "exam",
+   "f": "def ug",
+   "title": "NDA and CDS (I) 2027",
+   "org": "UPSC",
+   "when": "Exam: 11 Apr 2027",
+   "until": "2027-04-11",
+   "detail": "Forms closed in December. NDA II comes later in the year.",
+   "url": "https://upsc.gov.in/"
+  },
+  {
+   "t": "college",
+   "f": "*",
+   "title": "Compare colleges by rank",
+   "org": "NIRF, Ministry of Education",
+   "when": "New ranking each year",
+   "until": "",
+   "detail": "Official rankings by subject: engineering, medical, law, management, universities and more.",
+   "url": "https://www.nirfindia.org/"
+  },
+  {
+   "t": "college",
+   "f": "ug eng",
+   "title": "IIT, NIT and IIIT seats",
+   "org": "JoSAA counselling",
+   "when": "After JEE results",
+   "until": "",
+   "detail": "See opening and closing ranks of past years, then fill choices.",
+   "url": "https://josaa.nic.in/"
+  },
+  {
+   "t": "college",
+   "f": "ug med",
+   "title": "MBBS and BDS seats",
+   "org": "Medical Counselling Committee",
+   "when": "After NEET results",
+   "until": "",
+   "detail": "All India quota, AIIMS and central university seats.",
+   "url": "https://mcc.nic.in/"
+  },
+  {
+   "t": "college",
+   "f": "med",
+   "title": "Is this medical college approved?",
+   "org": "National Medical Commission",
+   "when": "Check any time",
+   "until": "",
+   "detail": "Official list of medical colleges and seats.",
+   "url": "https://www.nmc.org.in/"
+  },
+  {
+   "t": "college",
+   "f": "eng",
+   "title": "Is this engineering college approved?",
+   "org": "AICTE",
+   "when": "Check any time",
+   "until": "",
+   "detail": "Official list of approved technical institutes.",
+   "url": "https://www.aicte-india.org/"
+  },
+  {
+   "t": "college",
+   "f": "ug law",
+   "title": "National Law University seats",
+   "org": "Consortium of NLUs",
+   "when": "After CLAT results",
+   "until": "",
+   "detail": "Counselling and seat allotment for the National Law Universities.",
+   "url": "https://consortiumofnlus.ac.in/"
+  },
+  {
+   "t": "college",
+   "f": "ug res gov",
+   "title": "Is this university recognised?",
+   "org": "UGC",
+   "when": "Check any time",
+   "until": "",
+   "detail": "Lists of recognised universities and of fake universities.",
+   "url": "https://www.ugc.gov.in/"
+  },
+  {
+   "t": "college",
+   "f": "ug teach",
+   "title": "B.Ed. and ITEP colleges",
+   "org": "NCTE",
+   "when": "Check any time",
+   "until": "",
+   "detail": "Official list of recognised teacher education institutes.",
+   "url": "https://ncte.gov.in/"
+  },
+  {
+   "t": "college",
+   "f": "agri",
+   "title": "Agricultural universities",
+   "org": "ICAR",
+   "when": "Check any time",
+   "until": "",
+   "detail": "Central and state agricultural universities.",
+   "url": "https://icar.org.in/"
+  },
+  {
+   "t": "college",
+   "f": "bank",
+   "title": "Commerce and management colleges",
+   "org": "NIRF",
+   "when": "Check any time",
+   "until": "",
+   "detail": "Compare management institutes and colleges.",
+   "url": "https://www.nirfindia.org/"
+  },
+  {
+   "t": "college",
+   "f": "def ug",
+   "title": "Officer training academies",
+   "org": "Join Indian Army",
+   "when": "See entries",
+   "until": "",
+   "detail": "NDA, IMA, OTA and technical entries.",
+   "url": "https://joinindianarmy.nic.in/"
+  }
+ ]
+}
