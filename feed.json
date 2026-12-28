@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "items": [
   {
    "t": "job",
@@ -68,8 +68,8 @@
    "org": "SEBI",
    "when": "Opens: 29 Jan 2027",
    "until": "2027-01-31",
-   "detail": "26 posts announced for LLB graduates up to 30 years of age. Last date not announced yet.",
-   "url": "https://www.sebi.gov.in/"
+   "detail": "26 Legal posts out of 184. Law degree, age up to 30. Last date not announced yet.",
+   "url": "https://www.sebi.gov.in/sebi_data/careerfiles/dec-2026/1798022178792.pdf"
   },
   {
    "t": "job",
@@ -153,23 +153,13 @@
   },
   {
    "t": "job",
-   "f": "agri",
-   "title": "Technical Assistant (T-3 and T-4)",
-   "org": "ICAR, through ASRB",
-   "when": "Last date: 6 Jan 2027",
-   "until": "2027-01-06",
-   "detail": "1,393 posts. Relevant bachelor's degree, age 21 to 30.",
-   "url": "https://www.asrb.org.in/"
-  },
-  {
-   "t": "job",
    "f": "agri res",
    "title": "Young Professional",
    "org": "ICAR-IARI, New Delhi",
    "when": "Last date: 6 Jan 2027",
    "until": "2027-01-06",
    "detail": "4 posts. Apply by email. Online interview on 11 January.",
-   "url": "https://www.iari.res.in/"
+   "url": "https://iari.res.in/bms/announcements/jobs.php"
   },
   {
    "t": "job",
@@ -180,6 +170,96 @@
    "until": "2027-01-11",
    "detail": "60 seats. Class 12 with 70% in Physics, Chemistry and Maths, and JEE Main 2026.",
    "url": "https://www.joinindiannavy.gov.in/"
+  },
+  {
+   "t": "job",
+   "f": "law gov",
+   "title": "Legal Consultant (contract)",
+   "org": "Directorate of Enforcement, offices across India",
+   "when": "Last date: 20 Jan 2027",
+   "until": "2027-01-20",
+   "detail": "124 posts. Law degree, 3 years of court practice and age up to 35. Rs 80,000 a month.",
+   "url": "https://enforcementdirectorate.gov.in/media/vacancy-documents/da8b065c-15af-4e79-9b7e-2ea33787cdbd_Notice%20for%20hiring%20the%20additional%20124%20LCs.pdf"
+  },
+  {
+   "t": "job",
+   "f": "teach",
+   "title": "Assistant Professor, Theatre and Hindu Studies",
+   "org": "Doon University, Dehradun",
+   "when": "Last date: 18 Jan 2027",
+   "until": "2027-01-18",
+   "detail": "3 posts. Master's with 55% and NET, or a PhD under UGC rules. Send the printed form by 25 January.",
+   "url": "https://doonuniversity.ac.in/files/upload/docs/assistant-professor-20261217162904-tlDP.pdf"
+  },
+  {
+   "t": "job",
+   "f": "gov",
+   "title": "Young Professional",
+   "org": "National Career Service, all states",
+   "when": "Last date: 25 Jan 2027",
+   "until": "2027-01-25",
+   "detail": "Four-year degree or PG, 50% marks and one year of work experience. Age 22 to 35. Rs 60,000 a month.",
+   "url": "https://ncs.gov.in/yp-registration"
+  },
+  {
+   "t": "job",
+   "f": "res eng",
+   "title": "Technician",
+   "org": "CSIR-CBRI, Roorkee",
+   "when": "Last date: 14 Jan 2027",
+   "until": "2027-01-14",
+   "detail": "Apply online by 5:30 PM. See the detailed advertisement for trades and eligibility.",
+   "url": "https://cbri.res.in/advt-no-csir-cbri-04-2026-for-the-post-of-technician-1/"
+  },
+  {
+   "t": "job",
+   "f": "def eng",
+   "title": "Short Service Commission Officer",
+   "org": "Indian Navy",
+   "when": "Apply: 1 Jan to 4 Feb 2027",
+   "until": "2027-02-04",
+   "detail": "Officer entry in various branches for the January 2028 course. See the notice for eligibility.",
+   "url": "https://www.joinindiannavy.gov.in/en/event/online-application-window-for-ssc-various-entries-for-jan-28-course-will-be-live-from-01-jan-to-04-feb-27.html"
+  },
+  {
+   "t": "job",
+   "f": "agri res",
+   "title": "Research Associate, SRF and Young Professional",
+   "org": "ICAR-IARI Genetics, New Delhi",
+   "when": "Walk-in: 11 Jan 2027",
+   "until": "2027-01-11",
+   "detail": "6 temporary posts. Master's or PhD in genetics, plant breeding, biotechnology or a related subject.",
+   "url": "https://iari.res.in/files/jobs/Advertiesement_SRF_Div_of_Genetics_21122026.pdf"
+  },
+  {
+   "t": "job",
+   "f": "agri res",
+   "title": "Junior Research Fellow, Seed Science",
+   "org": "ICAR-IARI, New Delhi",
+   "when": "Last date: 8 Jan 2027",
+   "until": "2027-01-08",
+   "detail": "Two project notices, dated 16 December. Open each notice on the list for eligibility.",
+   "url": "https://iari.res.in/bms/announcements/jobs.php"
+  },
+  {
+   "t": "job",
+   "f": "agri",
+   "title": "Young Professional, Water Technology Centre",
+   "org": "ICAR-IARI, New Delhi",
+   "when": "Last date: 12 Jan 2027",
+   "until": "2027-01-12",
+   "detail": "Young Professional I and II posts. Open the 11 December notice on the list for eligibility.",
+   "url": "https://iari.res.in/bms/announcements/jobs.php"
+  },
+  {
+   "t": "job",
+   "f": "agri res",
+   "title": "Young Professional I, Agricultural Chemicals",
+   "org": "ICAR-IARI, New Delhi",
+   "when": "Last date: 20 Jan 2027",
+   "until": "2027-01-20",
+   "detail": "Temporary post. Open the 7 December notice on the list for eligibility.",
+   "url": "https://iari.res.in/bms/announcements/jobs.php"
   },
   {
    "t": "intern",
@@ -368,7 +448,7 @@
    "org": "NTA",
    "when": "Exam: 2 to 7 Apr 2027",
    "until": "2027-04-07",
-   "detail": "Forms expected 5 January to 3 February. Dates are tentative.",
+   "detail": "Session 1 is from 20 to 28 January. Forms for Session 2 are expected from January. Dates are tentative.",
    "url": "https://jeemain.nta.nic.in/",
    "video": "JEE"
   },
@@ -420,10 +500,10 @@
    "f": "res teach",
    "title": "CUET PG 2027",
    "org": "NTA",
-   "when": "Dates awaited",
-   "until": "",
-   "detail": "For master's courses.",
-   "url": "https://exams.nta.ac.in/",
+   "when": "Last date: 11 Jan 2027",
+   "until": "2027-01-15",
+   "detail": "For master's courses. Late fee of Rs 500 from 12 to 15 January. Exams start on 2 March 2027.",
+   "url": "https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf",
    "video": "CUET PG"
   },
   {
@@ -431,9 +511,9 @@
    "f": "res teach",
    "title": "UGC NET and JRF",
    "org": "NTA",
-   "when": "Twice a year",
+   "when": "Dates awaited",
    "until": "",
-   "detail": "For JRF, Assistant Professor and PhD admission.",
+   "detail": "For JRF, Assistant Professor and PhD admission. The December 2026 exams are over. Watch for the June 2027 form.",
    "url": "https://ugcnet.nta.ac.in/",
    "video": "UGC NET"
   },
